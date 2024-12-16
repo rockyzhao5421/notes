@@ -47,3 +47,13 @@
 # vim 开启鼠标右键
 
     :set mouse-=a
+# 执行 Syyu 更新系统时报错
+
+    错误：archlinux-keyring: 来自 "Christian Hesse <eworm@archlinux.org>" 的签名是未知信任的
+    :: 文件 /var/cache/pacman/pkg/archlinux-keyring-20221220-1-any.pkg.tar.zst 
+        已损坏 (无效或已损坏的软件包 (PGP 签名)).
+    打算删除吗？ [Y/n]
+
+解决办法：
+
+先更新 keyring：` pacman -Sy archlinux-keyring `
