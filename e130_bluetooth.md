@@ -177,3 +177,56 @@ rfkill list bluetooth
 - 内核升级后 `btusb` 会自动重新加载该固件，一般不需要重跑修复脚本。
 - 若蓝牙控制器再次消失，先查 `sudo dmesg | grep -i bluetooth` 是否提示固件缺失。
 - 连接蓝牙音频设备（耳机/音箱）时，A2DP 端点已由 bluez 注册；若连上没声音，再查 PulseAudio/PipeWire 音频路由。
+# systemd 服务启用/禁用命令笔记
+
+## 禁用开机自启
+
+```bash
+sudo systemctl disable bluetooth
+```
+
+- 移除 systemd 的开机自启符号链接。
+- 不删除软件、固件或配置文件。
+- 不会停止当前正在运行的服务。
+
+如需同时停止当前运行的服务：
+
+```bash
+sudo systemctl disable --now bluetooth
+```
+
+## 启用开机自启
+
+```bash
+sudo systemctl enable bluetooth
+```
+
+- 重新建立 systemd 开机自启符号链接。
+- 下次开机自动启动服务。
+
+如需同时立即启动：
+
+```bash
+sudo systemctl enable --now bluetooth
+```
+
+## 手动停止/启动（不影响开机自启状态）
+
+```bash
+sudo systemctl stop bluetooth
+sudo systemctl start bluetooth
+```
+
+## 查看状态
+
+```bash
+systemctl is-enabled bluetooth
+systemctl is-active bluetooth
+systemctl status bluetooth --no-pager
+```
+
+## 备注
+
+- `disable` 只取消开机自启，不删 `/usr/lib/systemd/system/bluetooth.service`。
+- 蓝牙固件 `/lib/firmware/brcm/BCM43142A0-04ca-2007.hcd` 不受 enable/disable 影响。
+- 以后想重新用蓝牙，执行 `sudo systemctl enable --now bluetooth` 即可恢复。
